@@ -1,44 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ciputra Color Run
 
-## Getting Started
+Event registration and information web app for Ciputra Color Run, built with Next.js, TypeScript, Tailwind CSS, and Prisma.
 
-First, run the development server:
+Live site: [cirun.vercel.app](https://cirun.vercel.app)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Tech Stack
+
+- Next.js 16 (App Router) and React 19
+- TypeScript 5
+- Tailwind CSS v4
+- Prisma 6.19 with PostgreSQL
+- UI primitives: Radix UI, Lucide icons, Sonner, Recharts, Embla Carousel, Vaul
+- Forms and validation: React Hook Form, Zod 4
+- Utilities and integrations: `qrcode`, `next-qrcode`, `nodemailer`, `@aws-sdk/client-s3`, `cloudinary`, `canvas-confetti`
+
+## Project Structure
+
+```text
+.
+├── prisma/
+│   ├── schema.prisma              # Database schema (User, RaceCategory, JerseyOption, Registration, Participant, etc.)
+│   ├── migrations/                # SQL migration history
+│   ├── seed.ts                    # Seed script
+│   ├── createAdmin.ts             # Admin creation script
+│   ├── removeDeclinedJerseys.ts   # Maintenance script
+│   └── updateBibNumbers.ts        # Maintenance script
+├── public/
+│   ├── assets/                    # SVGs and jersey size charts
+│   ├── homepage/                  # Homepage imagery and documentation photos
+│   ├── images/                    # Logos, route maps (3k, 5k, 10k), sponsor logos, tutorials
+│   ├── pdf/                       # Bazaar and parking layout PDFs
+│   └── uploads/                   # Uploaded assets
+├── next.config.ts                 # Configured with 50mb server action bodySizeLimit
+├── package.json
+├── prisma.config.ts
+└── tsconfig.json                  # Path alias @/* -> ./src/*
 ```
 
-## Install these dependencies
-```bash
-npm install qrcode @types/qrcode
-npm install lucide-react
-npm install class-variance-authority clsx tailwind-merge
-npm install @radix-ui/react-slot
-```
+## Setup and Run
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. Clone the repository (default branch: `master`):
+   ```bash
+   git clone https://github.com/E-Fredrik/ciputraColorRun.git
+   cd ciputraColorRun
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Configure environment variables in `.env`. `prisma/schema.prisma` requires `DATABASE_URL` pointing to a PostgreSQL database. There is no `.env.example` in the repository, so check the codebase for any additional SMTP, S3, or Cloudinary variables needed at runtime.
+4. Generate the Prisma client, apply migrations, and optionally seed the database:
+   ```bash
+   npx prisma generate
+   npx prisma migrate deploy
+   npm run db:seed
+   ```
+5. Start the development server:
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Next.js development server |
+| `npm run build` | Build the production application |
+| `npm run start` | Start the production server on port `10001` |
+| `npm run lint` | Run ESLint |
+| `npm run db:seed` | Run `tsx prisma/seed.ts` |
 
-## Learn More
+## Notes
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `prisma/schema.prisma` models race categories (with early bird, community tier, and 3K family bundle pricing), jersey sizes and extra-size charges, registrations, payments, QR codes, and participants.
